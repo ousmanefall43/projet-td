@@ -1,0 +1,92 @@
+### Tester avec l'extension REST Client de VS Code ou IntelliJ (ou copier dans Postman)
+@base = http://localhost:8080/api
+
+### ---------- CLIENTS ----------
+GET {{base}}/clients
+
+###
+GET {{base}}/clients/1
+
+###
+POST {{base}}/clients
+Content-Type: application/json
+
+{ "firstname": "Fatou", "lastname": "Sow", "email": "fatou.sow@example.com" }
+
+###
+PUT {{base}}/clients/3
+Content-Type: application/json
+
+{ "firstname": "Fatou", "lastname": "Sow Diallo", "email": "fatou.sow@example.com" }
+
+###
+DELETE {{base}}/clients/3
+
+### Commandes d'un client
+GET {{base}}/clients/1/orders
+
+### ---------- PRODUITS ----------
+GET {{base}}/products
+
+###
+POST {{base}}/products
+Content-Type: application/json
+
+{ "name": "Polo piqué", "price": 18000 }
+
+###
+PUT {{base}}/products/4
+Content-Type: application/json
+
+{ "name": "Polo piqué blanc", "price": 20000 }
+
+###
+DELETE {{base}}/products/4
+
+### ---------- COMMANDES ----------
+GET {{base}}/orders
+
+###
+GET {{base}}/orders/1
+
+###
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "clientId": 2,
+  "details": [
+    { "productId": 1, "quantite": 2 },
+    { "productId": 3, "quantite": 1 }
+  ]
+}
+
+### Remplace le contenu de la commande
+PUT {{base}}/orders/2
+Content-Type: application/json
+
+{
+  "clientId": 2,
+  "details": [ { "productId": 1, "quantite": 4 } ]
+}
+
+###
+DELETE {{base}}/orders/2
+
+### ---------- LIGNES D'UNE COMMANDE ----------
+GET {{base}}/orders/1/details
+
+###
+POST {{base}}/orders/1/details
+Content-Type: application/json
+
+{ "productId": 3, "quantite": 1 }
+
+###
+PUT {{base}}/orders/1/details/1
+Content-Type: application/json
+
+{ "productId": 1, "quantite": 3 }
+
+###
+DELETE {{base}}/orders/1/details/2

@@ -1,0 +1,28 @@
+classDiagram
+    direction LR
+    class Client {
+        -Long id
+        -String firstname
+        -String lastname
+        -String email
+    }
+    class Order {
+        -Long id
+        -LocalDateTime date
+        +getQuantity() int
+        +getTotalPrice() BigDecimal
+    }
+    class OrderDetail {
+        -Long id
+        -BigDecimal prix
+        -int quantite
+        +getSousTotal() BigDecimal
+    }
+    class Product {
+        -Long id
+        -String name
+        -BigDecimal price
+    }
+    Client "1" -- "0..*" Order : passe
+    Order "1" *-- "1..*" OrderDetail : contient
+    OrderDetail "0..*" -- "1" Product : concerne
